@@ -276,9 +276,14 @@ class _SelectedBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effective = state.effectiveDate;
-    final note = effective != null && !state.loading && effective != state.date
+    final shifted =
+        effective != null && !state.loading && effective != state.date;
+    final weekend = state.date.weekday >= DateTime.saturday;
+    final note = !shifted
+        ? 'bugungi kurs bilan solishtirilgan'
+        : weekend
         ? 'Dam olish kuni — ${Fmt.dotDate(effective)} dagi kurs ko‘rsatilmoqda'
-        : 'bugungi kurs bilan solishtirilgan';
+        : '${Fmt.dotDate(effective)} da belgilangan kurs amal qilgan';
     return Glass(
       radius: 22,
       color: const Color(0x991C1C1C),
